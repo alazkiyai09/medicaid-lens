@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --color-risk-critical: #DC2626;
+  --color-risk-high: #EA580C;
+  --color-risk-medium: #CA8A04;
+  --color-risk-low: #2563EB;
+  --color-risk-minimal: #16A34A;
+  --color-primary: #2563EB;
+  --color-secondary: #7C3AED;
+  --color-accent: #0891B2;
+  --color-anomaly: #DC2626;
+}
+
+/* ── Base Styles ───────────────────────────────────────────── */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #0F172A;
+  color: #E2E8F0;
+  margin: 0;
+}
+
+a {
+  color: #60A5FA;
+  text-decoration: none;
+}
+a:hover {
+  color: #93C5FD;
+}
+
+/* ── Risk Badge Colors ─────────────────────────────────────── */
+.risk-critical { background: #DC2626; color: white; }
+.risk-high { background: #EA580C; color: white; }
+.risk-medium { background: #CA8A04; color: white; }
+.risk-low { background: #2563EB; color: white; }
+.risk-minimal { background: #16A34A; color: white; }
+
+/* ── Card Styles ───────────────────────────────────────────── */
+.glass-card {
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 12px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Pulse Animation ───────────────────────────────────────── */
+@keyframes pulse-risk {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.pulse-critical {
+  animation: pulse-risk 2s ease-in-out infinite;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #1E293B; }
+::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #64748B; }
+
+/* ── Table Styles ──────────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.data-table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: #94A3B8;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+.data-table th:hover {
+  color: #E2E8F0;
+}
+.data-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+.data-table tr:hover td {
+  background: rgba(148, 163, 184, 0.05);
+}
+
+/* ── Skeleton Loading ──────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #1E293B 25%, #334155 50%, #1E293B 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 6px;
+}
